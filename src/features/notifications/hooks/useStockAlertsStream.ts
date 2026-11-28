@@ -1,5 +1,5 @@
 import { API_ERROR_CODES, QUERY_KEYS, RoleEnum } from "@/constants";
-import { env } from "@/config/env";
+import { notificationsStreamUrl } from "@/config/env";
 import { PATHS } from "@/routes/paths";
 import { openEventStream } from "@/services/sse.client";
 import { refreshSession } from "@/services/auth/session.service";
@@ -93,7 +93,8 @@ export function useStockAlertsStream() {
     };
 
     const close = openEventStream({
-      url: `${env.API_URL}/notifications/stream`,
+      // El token va en el header Authorization (sse.client), no en la URL.
+      url: notificationsStreamUrl(),
       token,
       // El servidor no reenvía lo ocurrido mientras la conexión estuvo caída:
       // al reconectar se refrescan alertas y stock una vez para recuperarlo.

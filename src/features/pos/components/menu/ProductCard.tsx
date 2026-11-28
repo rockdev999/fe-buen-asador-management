@@ -1,6 +1,7 @@
 import { Image } from "@/components/shared/Basics/Image";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { mediaUrl, onImgError } from "@/utils/mediaUrl";
 import { CategoryProduct } from "../../../catalog/categories/models/category.model";
 
 interface ProductCardProps {
@@ -27,7 +28,11 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       <div className="flex h-[115px] w-full items-center justify-center rounded-xl bg-brand/10 p-2">
         {product.imageUrl ? (
           <div className="flex h-full w-full items-center justify-center [&_img]:max-h-full [&_img]:max-w-full [&_img]:object-contain">
-            <Image src={product.imageUrl} alt={product.name} />
+            <Image
+              src={mediaUrl(product.imageUrl)}
+              onError={onImgError}
+              alt={product.name}
+            />
           </div>
         ) : (
           <span className="text-xl font-semibold text-brand">

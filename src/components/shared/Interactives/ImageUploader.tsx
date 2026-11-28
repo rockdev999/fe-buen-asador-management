@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { mediaUrl, onImgError } from "@/utils/mediaUrl";
 import {
   AlertCircle,
   CheckCircle2,
@@ -209,7 +210,8 @@ export function ImageUploader({
           )}
         >
           <img
-            src={preview}
+            src={mediaUrl(preview)}
+            onError={onImgError}
             alt="Vista previa de la imagen"
             className="h-44 w-full object-cover"
           />

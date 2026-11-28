@@ -22,6 +22,21 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // En desarrollo las rutas relativas (/api, /uploads) llegan al backend igual
+  // que en producción, donde las atiende Nginx en el mismo origen.
+  server: {
+    port: 5173,
+    proxy: {
+      "/api": { target: "http://localhost:3000", changeOrigin: true },
+      "/uploads": { target: "http://localhost:3000", changeOrigin: true },
+    },
+  },
+  preview: {
+    proxy: {
+      "/api": { target: "http://localhost:3000", changeOrigin: true },
+      "/uploads": { target: "http://localhost:3000", changeOrigin: true },
+    },
+  },
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],

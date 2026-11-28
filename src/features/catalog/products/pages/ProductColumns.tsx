@@ -5,6 +5,7 @@ import { formatMoney } from "@/lib/utils";
 import { Switch } from "@/components/shared/Basics/Switch";
 import { cn } from "@/lib/utils";
 import { getProductAvailability } from "../utils/product-availability";
+import { mediaUrl, onImgError } from "@/utils/mediaUrl";
 
 interface ProductColumnsHandlers {
   /**
@@ -46,7 +47,8 @@ export const getProductColumns = ({
       <div className="flex items-center gap-2.5">
         {row.imageUrl ? (
           <img
-            src={row.imageUrl}
+            src={mediaUrl(row.imageUrl)}
+            onError={onImgError}
             alt={row.name}
             className="w-8 h-8 rounded-lg object-cover flex-shrink-0"
           />

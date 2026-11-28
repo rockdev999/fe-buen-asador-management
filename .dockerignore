@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.vscode
+.idea
+.env
+.env.local
+.env.*.local
+.env.e2e
+*.log
+coverage
+e2e-results
+stats.html
+*.tsbuildinfo
