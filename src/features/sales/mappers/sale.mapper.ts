@@ -29,12 +29,15 @@ function groupDetails(details: OrderSaleItem[]): SaleProductGroup[] {
     group.unitCount += detail.quantity;
     group.total += detail.itemSubtotal;
     group.units.push({
-      modifierLabel:
-        detail.modifiers.length > 0
-          ? detail.modifiers.map((m) => m.modifier.name).join(", ")
-          : "Sin modificadores",
+      // Vacío si no hay: cada vista decide si muestra un texto de relleno.
+      modifierLabel: detail.modifiers.map((m) => m.modifier.name).join(", "),
+      basePrice: detail.unitPrice,
+      modifiers: detail.modifiers.map((m) => ({
+        name: m.modifier.name,
+        extraPrice: m.extraPrice,
+      })),
       subtotal: detail.itemSubtotal,
-      notes: detail.notes,
+      notes: detail.notes ?? "",
     });
   }
 
@@ -48,7 +51,8 @@ export const mapSaleDTOtoModel = (dto: SaleDTO): Sale => {
   return {
     id: dto.id,
     ticketCode: dto.ticketCode,
-    orderId: dto.order.id,
+    orderId: dto.order?.id ?? "",
+    orderDailyNumber: dto.order?.dailyNumber ?? null,
     customerName: dto.customerName ?? null,
     orderType: dto.orderType,
     status: dto.status,
@@ -75,6 +79,8 @@ export const mapSaleDTOtoModel = (dto: SaleDTO): Sale => {
     isOffline: dto.isOffline ?? false,
     priceMismatch: dto.priceMismatch ?? false,
     syncedAt: dto.syncedAt ?? null,
+    printCount: dto.printCount ?? 0,
+    lastPrintedAt: dto.lastPrintedAt ?? null,
     audit: dto.audit,
   };
 };

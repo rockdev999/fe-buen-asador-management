@@ -19,7 +19,7 @@ import { ReviewOrderModal } from "../components/reviewAndPayment/ReviewOrderModa
 import { StockWarningsModal } from "../components/reviewAndPayment/StockWarningsModal";
 import { getStockWarnings, StockWarning } from "../models/stock-warning";
 import { CreateOrderDTO } from "../dto/order.dto";
-import { usePrintTicket } from "../hooks/usePrintTicket";
+import { useTicketPrinter } from "@/features/printing/hooks/useTicketPrinter";
 import { TicketPrint } from "../components/reviewAndPayment/TicketPrint";
 import { useCreateSale } from "../../sales/hooks/useSale";
 import { Sale } from "../../sales/models/sale";
@@ -75,7 +75,7 @@ export const Pos = () => {
     data: sale,
   } = useCreateSale();
 
-  const { ticketRef, print } = usePrintTicket();
+  const { ticketRef, printSale } = useTicketPrinter();
 
   const [view, setView] = useState<PosView>("idle");
   const [orderSnapshot, setOrderSnapshot] = useState<OrderSnapshot | null>(
@@ -286,16 +286,19 @@ export const Pos = () => {
     addItem(product);
   }
 
+  // Impresión automática solo después de que el backend confirmó la venta.
+  // Si falla, la venta sigue registrada: se reimprime desde el modal de éxito.
   useEffect(() => {
     if (sale && createSaleStatus === "success") {
-      print();
+      void printSale(sale);
     }
-  }, [createSaleStatus, sale]);
+  }, [createSaleStatus, sale, printSale]);
 
-  // Ficha de la venta offline: se imprime en cuanto se guarda en la cola.
+  // Ficha de la venta offline: se imprime en cuanto se guarda en la cola
+  // (sin backend no hay firma para QZ Tray: va por el navegador).
   useEffect(() => {
-    if (offlineSale) print();
-  }, [offlineSale, print]);
+    if (offlineSale) void printSale(offlineSale);
+  }, [offlineSale, printSale]);
 
   return (
     <div className="relative flex h-full overflow-hidden">

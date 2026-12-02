@@ -13,6 +13,11 @@ export function parseMoneyString(raw: string): number {
 // Formatea número para mostrar: 1500.5 → "1,500.50"
 export function formatForDisplay(value: number): string {
   if (value === 0) return "";
+  return formatMoney(value);
+}
+
+// Igual que formatForDisplay pero mantiene el cero: 0 → "0.00"
+export function formatMoney(value: number): string {
   return value.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,

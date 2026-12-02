@@ -22,6 +22,8 @@ import { isWhatsappOrder } from "@/features/whatsapp/mappers/whatsapp-order.mapp
 export function mapOrderDTOToSnapshot(dto: OrderDTO): OrderSnapshot {
   return {
     id: dto.id,
+    dailyNumber: dto.dailyNumber ?? null,
+    createdAt: dto.audit?.createdAt ?? null,
     status: dto.status as OrderStatusEnum,
     cancellationReason: dto.cancellationReason ?? null,
     isWhatsapp: isWhatsappOrder(dto),
@@ -81,6 +83,7 @@ export const mapOrderDTOToModel = (dto: OrderDTO): Order => {
   const items = dto.items.map(mapOrderItemDTOToModel);
   return {
     id: dto.id,
+    dailyNumber: dto.dailyNumber ?? null,
     type: dto.type,
     channel: dto.channel,
     status: dto.status,
@@ -126,7 +129,7 @@ export const mapCartToCreateOrderDTO = (
       initialStatus: initialStatus,
       customerName: customerName,
       customerPhone: customerPhone,
-      customerAddress: customerAddress,
+      deliveryAddress: customerAddress,
       deliveryReference: deliveryReference,
       items: flatItems,
     };
@@ -187,6 +190,7 @@ export const mapOrderPageItemDTOToModel = (
   dto: OrderPageItemDTO,
 ): OrderPageItem => ({
   id: dto.id,
+  dailyNumber: dto.dailyNumber ?? null,
   customerName: dto.customerName,
   channel: dto.channel,
   type: dto.type,

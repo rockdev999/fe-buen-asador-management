@@ -21,6 +21,7 @@ export interface OrderItem {
 
 export interface Order {
   id: UUID;
+  dailyNumber: number | null;
   type: OrderTypeEnum;
   channel: OrderEnum;
   status: OrderStatusEnum;
@@ -59,6 +60,7 @@ export interface OrderSaleItem {
 
 export interface OrderPageItem {
   id: UUID;
+  dailyNumber: number | null;
   customerName: string | null;
   channel: OrderEnum;
   type: OrderTypeEnum;

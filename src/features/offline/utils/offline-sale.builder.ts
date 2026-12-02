@@ -138,6 +138,8 @@ export function buildOfflineSale({
         productId: item.productId,
         productName: item.name,
         modifierNames: unit.modifiers.map((m) => m.name),
+        modifierPrices: unit.modifiers.map((m) => m.extraPrice),
+        basePrice: item.price,
         notes: notes ?? "",
         subtotal: fromCents(unitCents),
       });
@@ -229,11 +231,15 @@ export function mapQueuedSaleToSaleModel(sale: QueuedOfflineSale): Sale {
     };
     group.unitCount += 1;
     group.total = fromCents(toCents(group.total) + toCents(line.subtotal));
+    const modifiers = line.modifierNames.map((name, i) => ({
+      name,
+      extraPrice: line.modifierPrices?.[i] ?? 0,
+    }));
+    const extras = modifiers.reduce((sum, m) => sum + toCents(m.extraPrice), 0);
     group.units.push({
-      modifierLabel:
-        line.modifierNames.length > 0
-          ? line.modifierNames.join(", ")
-          : "Sin modificadores",
+      modifierLabel: line.modifierNames.join(", "),
+      basePrice: line.basePrice ?? fromCents(toCents(line.subtotal) - extras),
+      modifiers,
       subtotal: line.subtotal,
       notes: line.notes,
     });
@@ -247,6 +253,7 @@ export function mapQueuedSaleToSaleModel(sale: QueuedOfflineSale): Sale {
     id: sale.id,
     ticketCode: sale.ticketCode,
     orderId: sale.id,
+    orderDailyNumber: null,
     customerName: sale.customerName ?? null,
     orderType: sale.orderType as OrderTypeEnum,
     status: SaleStatusEnum.CLOSED,
@@ -267,6 +274,8 @@ export function mapQueuedSaleToSaleModel(sale: QueuedOfflineSale): Sale {
     isOffline: true,
     priceMismatch: false,
     syncedAt: null,
+    printCount: 0,
+    lastPrintedAt: null,
     audit: {
       createdAt: sale.occurredAt,
       createdBy: null,

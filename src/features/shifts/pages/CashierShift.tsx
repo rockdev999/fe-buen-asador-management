@@ -27,7 +27,7 @@ import {
   useActiveShiftSummary,
 } from "@/features/pos/hooks/useShift";
 import { Shift, ShiftReceipt } from "@/features/pos/models/shift";
-import { usePrintTicket } from "@/features/pos/hooks/usePrintTicket";
+import { useTicketPrinter } from "@/features/printing/hooks/useTicketPrinter";
 import { differenceTone } from "@/utils/generalStatus/shift-display";
 import { ShiftReceiptPrint } from "../components/ShiftReceiptPrint";
 import { PAYMENT_LABELS } from "@/utils/generalStatus/sale-display";
@@ -369,15 +369,16 @@ function ClosedState({
   receipt: ShiftReceipt;
   onGoToPos: () => void;
 }) {
-  const { ticketRef, print } = usePrintTicket();
+  const { ticketRef, printShiftReceipt } = useTicketPrinter();
   const printedRef = useRef(false);
+  const print = () => void printShiftReceipt(receipt);
 
   // Impresión automática una sola vez, como el ticket de venta.
   useEffect(() => {
     if (printedRef.current) return;
     printedRef.current = true;
-    print();
-  }, [print]);
+    void printShiftReceipt(receipt);
+  }, [printShiftReceipt, receipt]);
 
   const money = (value: number | null | undefined) =>
     value == null ? "—" : formatMoney(value);
