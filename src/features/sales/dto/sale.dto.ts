@@ -36,7 +36,9 @@ export interface SaleDTO {
   };
   order: {
     id: UUID;
-  };
+    /** Número de pedido del día. null: venta sin número (antigua u offline). */
+    dailyNumber?: number | null;
+  } | null;
   subtotal: number;
   totalDiscount: number;
   total: number;
@@ -55,6 +57,10 @@ export interface SaleDTO {
   priceMismatch?: boolean;
   /** Cuándo llegó al servidor (solo ventas offline). */
   syncedAt?: ISODateTimeString | null;
+  /** Veces que se envió a imprimir (intentos SUBMITTED). */
+  printCount?: number;
+  /** Fecha del último intento SUBMITTED. */
+  lastPrintedAt?: ISODateTimeString | null;
   audit: Audit;
 }
 

@@ -34,7 +34,6 @@ export const mapModifierDTOToModel = (dto: ModifierDTO): Modifier => {
 export const mapModifierFormToDTO = (
   form: CreateModifierForm,
 ): CreateModifierDTO => ({
-  id: form.id,
   name: form.name,
   extraPrice: form.extraPrice,
   active: form.active,

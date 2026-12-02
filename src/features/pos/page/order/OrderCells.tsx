@@ -1,10 +1,10 @@
 import { MessageCircle } from "lucide-react";
 import { StatusBadge } from "@/components/shared/OrderBadges";
 import { OrderEnum, OrderStatusEnum } from "@/constants";
-import { shortOrderId } from "@/lib/order-code";
+import { orderLabel } from "@/lib/order-code";
 import { OrderPageItem } from "../../models/order";
 
-/** Código corto (el mismo que recibe el cliente) e ícono si vino por WhatsApp. */
+/** Número del día ("N° 15"; si no tiene, el código corto) e ícono si vino por WhatsApp. */
 export function OrderCode({ row, muted = false }: { row: OrderPageItem; muted?: boolean }) {
   const isWhatsapp = row.channel === OrderEnum.ONLINE;
   return (
@@ -15,7 +15,7 @@ export function OrderCode({ row, muted = false }: { row: OrderPageItem; muted?: 
           : "inline-flex items-center gap-1.5 text-xs font-medium text-inkblack font-mono"
       }
     >
-      #{shortOrderId(row.id)}
+      {orderLabel(row.dailyNumber, row.id)}
       {isWhatsapp && (
         <span title="Pedido de WhatsApp" className="text-green-600">
           <MessageCircle size={12} aria-label="WhatsApp" />

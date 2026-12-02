@@ -12,7 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { useUpdateOrderStatus } from "../../hooks/useOrder";
 import { useState } from "react";
 import { StatusBadge } from "@/components/shared/OrderBadges";
-import { shortOrderId } from "@/lib/order-code";
+import { orderLabel } from "@/lib/order-code";
+import { ReprintKitchenButton } from "@/features/printing/components/KitchenTicketPrinter";
+import { kitchenDataFromSnapshot } from "@/features/printing/formatters/kitchen-ticket.escpos";
 
 const trans = t.pos;
 
@@ -207,10 +209,13 @@ export function ReviewOrderModal({
               </h2>
               {orderId && (
                 <span className="font-mono text-sm font-medium text-muted-foreground">
-                  #{shortOrderId(orderId)}
+                  {orderLabel(order.dailyNumber, orderId)}
                 </span>
               )}
               {isExistingOrder && status && <StatusBadge status={status} />}
+              {orderId && (
+                <ReprintKitchenButton data={kitchenDataFromSnapshot(order, orderId)} />
+              )}
             </div>
             <p className="text-[12px] text-muted-foreground mt-0.5">
               {isExistingOrder

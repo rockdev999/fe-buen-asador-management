@@ -67,7 +67,6 @@ export const mapCategorySimpleDTOToModel = (
 export const mapCategoryFormToDTO = (
   form: CreateCategoryForm,
 ): CreateCategoryDTO => ({
-  id: form.id,
   name: form.name,
   sortOrder: Number(form.sortOrder),
   locationIds: form.locationIds,

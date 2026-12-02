@@ -54,6 +54,13 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+
+  /* Oculta el botón nativo de "mostrar contraseña" de Edge/IE: PasswordField
+   * ya tiene su propio toggle y, si no, aparecen dos ojos. */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
 }
 
 /* ─── Scrollbar global ────────────────────────────────────────────────────

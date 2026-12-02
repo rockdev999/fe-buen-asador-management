@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Label } from "../Basics/Label";
 import {
   formatForDisplay,
+  formatMoney,
   parseMoneyString,
   sanitizeInput,
 } from "./money-input.utils";
@@ -72,9 +73,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(
     function handleFocus(e: React.FocusEvent<HTMLInputElement>) {
       setIsFocused(true);
       if (raw) {
-        const numeric = parseMoneyString(raw);
-        const editableRaw = numeric === 0 ? "" : String(numeric);
-        setRaw(editableRaw);
+        setRaw(String(parseMoneyString(raw)));
         setTimeout(() => e.target.select(), 0);
       }
       props.onFocus?.(e);
@@ -89,8 +88,8 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(
       if (min !== undefined && numeric > 0) numeric = Math.max(numeric, min);
       if (max !== undefined) numeric = Math.min(numeric, max);
 
-      const formatted = numeric > 0 ? formatForDisplay(numeric) : "";
-      setRaw(formatted);
+      // Vacío se queda vacío (placeholder); un 0 escrito se muestra como "0.00".
+      setRaw(raw.trim() === "" ? "" : formatMoney(numeric));
       onChange?.(numeric);
       onBlur?.(e);
     }

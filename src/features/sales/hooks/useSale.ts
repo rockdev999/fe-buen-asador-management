@@ -151,8 +151,9 @@ export const useCreateSale = () => {
     invalidateKeys: [QUERY_KEYS.SALES, QUERY_KEYS.ORDERS],
     // El backend también emite `order-status` PAID por SSE; quitarlo aquí de
     // la bandeja de WhatsApp evita esperar al evento.
-    onSuccessCallback: (sale) =>
-      useWhatsappOrdersStore.getState().remove(sale.order.id),
+    onSuccessCallback: (sale) => {
+      if (sale.order) useWhatsappOrdersStore.getState().remove(sale.order.id);
+    },
   });
 
   const data = useMemo(
