@@ -3,6 +3,10 @@ import { CartItem } from "./cart";
 
 export interface OrderSnapshot {
   id?: string;
+  /** Número del día en la sucursal (pedidos existentes). */
+  dailyNumber?: number | null;
+  /** Fecha de creación (pedidos existentes): para la comanda. */
+  createdAt?: string | null;
   items: CartItem[];
   orderType: OrderTypeEnum;
   orderChannel: OrderEnum;

@@ -16,6 +16,7 @@ import { SwitchLocationModal } from "@/features/auth/components/SwitchLocationMo
 import { logoutSession } from "@/services/auth/session.service";
 import { StockAlertsBell } from "@/features/notifications/components/StockAlertsBell";
 import { WhatsappOrdersButton } from "@/features/whatsapp/components/WhatsappOrdersButton";
+import { PrinterStatusButton } from "@/features/printing/components/PrinterStatusButton";
 import { useActiveShift } from "@/features/pos/hooks/useShift";
 import { PATHS } from "@/routes/paths";
 import { useNavigate } from "react-router-dom";
@@ -95,6 +96,7 @@ export function Topbar() {
             {hasOpenShift ? "Turno abierto" : "Sin turno"}
           </button>
         )}
+        <PrinterStatusButton />
         <WhatsappOrdersButton />
         <StockAlertsBell />
         <DropdownMenu>

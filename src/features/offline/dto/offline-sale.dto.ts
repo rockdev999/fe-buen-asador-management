@@ -84,6 +84,10 @@ export interface QueuedOfflineSaleDisplay {
     productId: string;
     productName: string;
     modifierNames: string[];
+    /** Precio de cada modificador (mismo orden). Opcional: ventas en cola antiguas. */
+    modifierPrices?: number[];
+    /** Precio del producto sin modificadores. Opcional: ventas en cola antiguas. */
+    basePrice?: number;
     notes: string;
     subtotal: number;
   }[];

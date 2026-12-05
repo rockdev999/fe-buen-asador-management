@@ -10,8 +10,18 @@ import { UUID } from "@/types/common";
 import { OrderSaleItem } from "../../pos/models/order";
 import { Audit } from "@/types/audit.types";
 
+export interface SaleUnitModifier {
+  name: string;
+  extraPrice: number;
+}
+
 export interface SaleProductUnit {
+  /** Nombres de los modificadores separados por coma; "" si no tiene. */
   modifierLabel: string;
+  /** Precio del producto sin modificadores. */
+  basePrice: number;
+  modifiers: SaleUnitModifier[];
+  /** basePrice + modificadores. */
   subtotal: number;
   notes: string;
 }
@@ -29,6 +39,8 @@ export interface Sale {
   ticketCode: string;
   /** Pedido cobrado; su código corto es el que ve el cliente (#E0131C53). */
   orderId: UUID;
+  /** Número del día del pedido ("N° 15"). null: venta antigua u offline. */
+  orderDailyNumber: number | null;
   customerName: string | null;
   orderType: OrderTypeEnum;
   status: SaleStatusEnum;
@@ -52,6 +64,9 @@ export interface Sale {
   /** Algún precio cobrado offline difería del catálogo: revisar. */
   priceMismatch: boolean;
   syncedAt: string | null;
+  /** Veces que se envió a imprimir (intentos SUBMITTED). */
+  printCount: number;
+  lastPrintedAt: string | null;
   audit: Audit;
 }
 

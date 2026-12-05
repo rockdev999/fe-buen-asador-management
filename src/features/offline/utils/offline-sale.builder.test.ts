@@ -280,7 +280,7 @@ describe("mapQueuedSaleToSaleModel", () => {
     expect(model.groups[0]).toMatchObject({ productId: "p1", unitCount: 2, total: 45 });
     expect(model.groups[0].units.map((u) => u.modifierLabel)).toEqual([
       "Extra",
-      "Sin modificadores",
+      "",
     ]);
     expect(model.subtotal).toBe(45); // total 40 + descuento 5
     expect(model.totalDiscount).toBe(5);
