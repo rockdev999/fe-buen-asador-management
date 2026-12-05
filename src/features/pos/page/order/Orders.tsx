@@ -12,8 +12,6 @@ import { PaymentModal } from "../../components/reviewAndPayment/PaymentModal";
 import { useCreateSale } from "../../../sales/hooks/useSale";
 import { OrderSuccessModal } from "../../components/reviewAndPayment/OrderSuccessModal";
 import { PaymentMethodEnum } from "@/constants";
-import { useNavigate } from "react-router-dom";
-import { PATHS } from "@/routes";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ManagerOrders } from "./ManagerOrders";
 import { useActiveShift } from "../../hooks/useShift";
@@ -41,7 +39,6 @@ function CashierAdminOrders() {
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [updateDiscount, setUpdateDiscount] = useState<number | null>(null);
 
-  const navigate = useNavigate();
   const { isCashier } = useAuth();
   // El backend rechaza POST /sales sin turno OPEN (409 NO_ACTIVE_SHIFT);
   // al cajero se le avisa antes de abrir el cobro.
@@ -195,11 +192,8 @@ function CashierAdminOrders() {
           customerName={selectedOrder?.customerName ?? null}
           // FASE 2 - Facturación
           // onEmitInvoice={handleEmitInvoice}
-          onClose={() => {
-            // Solo el cajero tiene POS; el admin se queda en Pedidos.
-            if (isCashier) navigate(PATHS.POS);
-            else setView("idle");
-          }}
+          // Al cerrar se vuelve a la lista de Pedidos (ya refrescada por la venta).
+          onClose={() => setView("idle")}
         />
       )}
     </div>
