@@ -43,11 +43,34 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   word-break: break-word;
-  padding: 4mm 4mm;
+  /* Poco margen arriba y abajo: la ficha sale más corta. */
+  padding: 1mm 4mm 0;
   font-family: "Courier New", Courier, monospace;
   font-size: 11px;
   color: #000;
   background: #fff;
+}
+
+/* "FICHA N° 15": más grande que el resto, sin exagerar. */
+.ticket-headline {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ticket-brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.ticket-footer {
+  margin-bottom: 0;
+}
+
+.ticket-kitchen-item {
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .ticket-title {

@@ -35,7 +35,7 @@ export interface CreateOrderDTO {
   items: CreateOrderItemDTO[];
   customerName?: string | null;
   customerPhone?: string | null;
-  customerAddress?: string | null;
+  deliveryAddress?: string | null;
   deliveryReference?: string | null;
   /**
    * Crear el pedido aunque falte stock. Se envía solo después de que el
@@ -59,6 +59,10 @@ export interface OrderItemDTO {
 
 export interface OrderDTO {
   id: UUID;
+  /** Número del día en la sucursal ("Pedido 15"). null: pedido antiguo u offline. */
+  dailyNumber?: number | null;
+  /** Día (YYYY-MM-DD, hora local) al que pertenece dailyNumber. */
+  businessDate?: string | null;
   type: OrderTypeEnum;
   channel: OrderEnum;
   status: OrderStatusEnum;
@@ -83,6 +87,8 @@ export interface UpdateOrderStatusDTO {
 
 export interface OrderPageItemDTO {
   id: UUID;
+  /** Número del día en la sucursal. null: pedido antiguo u offline. */
+  dailyNumber?: number | null;
   customerName: string | null;
   channel: OrderEnum;
   type: OrderTypeEnum;

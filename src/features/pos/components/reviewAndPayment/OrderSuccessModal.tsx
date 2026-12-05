@@ -16,6 +16,7 @@ import { formatLocalDateTime } from "@/lib/formatters";
 import { Sale } from "../../../sales/models/sale";
 import { t } from "@/locales/es";
 import { SaleStatusEnum, ShiftStatusEnum } from "@/constants";
+import { ReprintTicketButton } from "@/features/printing/components/ReprintTicketButton";
 
 const trans = t.finances;
 
@@ -237,6 +238,7 @@ export function OrderSuccessModal({
             Emitir factura
           </button>
           */}
+          {!isAnnulled && <ReprintTicketButton sale={sale} />}
           {showDetails && onAnnul && (
             <button
               type="button"

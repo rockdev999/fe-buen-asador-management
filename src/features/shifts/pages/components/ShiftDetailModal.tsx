@@ -16,7 +16,7 @@ import {
   useShiftById,
   useShiftSummaryById,
 } from "@/features/pos/hooks/useShift";
-import { usePrintTicket } from "@/features/pos/hooks/usePrintTicket";
+import { useTicketPrinter } from "@/features/printing/hooks/useTicketPrinter";
 import { ShiftReceiptPrint } from "../../components/ShiftReceiptPrint";
 import { ShiftApproveForm } from "@/features/pos/forms/shift.form";
 import { Shift, ShiftReceipt, ShiftSummary } from "@/features/pos/models/shift";
@@ -60,14 +60,14 @@ export function ShiftDetailModal({
   const fetchReceipt = useFetchShiftReceipt();
   const [receipt, setReceipt] = useState<ShiftReceipt | null>(null);
   const [isPreparingReceipt, setIsPreparingReceipt] = useState(false);
-  const { ticketRef, print } = usePrintTicket();
+  const { ticketRef, printShiftReceipt } = useTicketPrinter();
 
   async function handlePrintReceipt() {
     setIsPreparingReceipt(true);
     try {
       const data = await fetchReceipt(shiftId);
       flushSync(() => setReceipt(data));
-      print();
+      await printShiftReceipt(data);
     } catch {
       // El interceptor ya mostró el error (p. ej. SHIFT_NOT_CLOSED).
     } finally {

@@ -110,7 +110,7 @@ describe("mapCartToCreateOrderDTO", () => {
       initialStatus: OrderStatusEnum.CONFIRMED,
       customerName: "Ana",
       customerPhone: "70000000",
-      customerAddress: "Av. Siempre Viva",
+      deliveryAddress: "Av. Siempre Viva",
       deliveryReference: "portón verde",
     });
   });
@@ -132,6 +132,7 @@ describe("mapCartToCreateOrderDTO", () => {
     expect(dto.customerName).toBe("Luis");
     expect(dto).not.toHaveProperty("customerPhone");
     expect(dto).not.toHaveProperty("customerAddress");
+    expect(dto).not.toHaveProperty("deliveryAddress");
     expect(dto).not.toHaveProperty("deliveryReference");
   });
 
